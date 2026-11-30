@@ -5,7 +5,7 @@ export function Skills() {
   return (
     <Section id="competences" title="Compétences">
       <p className="section-intro">
-        Compétences présentées par catégorie, sans jauge ni pourcentage.
+        Compétences présentées par catégorie.
       </p>
       <div className="card-grid">
         {skillCategories.map((category) => (
