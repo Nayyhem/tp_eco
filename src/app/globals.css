@@ -1,0 +1,458 @@
+/* Design tokens inspired by GitHub Primer: light by default, dark from the OS setting. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --text: #1f2328;
+  --muted: #59636e;
+  --accent: #0969da;
+  --success: #1f883d;
+  --success-hover: #1a7f37;
+  --border: #d1d9e0;
+  --focus: #0969da;
+  --button-text: #ffffff;
+  --header-bg: #24292f;
+  --header-text: #ffffff;
+  --header-muted: #c9d1d9;
+  --header-border: rgba(255, 255, 255, 0.2);
+  --header-focus: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --text: #e6edf3;
+    --muted: #9198a1;
+    --accent: #4493f8;
+    --success: #238636;
+    --success-hover: #2ea043;
+    --border: #30363d;
+    --focus: #4493f8;
+    --button-text: #ffffff;
+    --header-bg: #161b22;
+    --header-text: #e6edf3;
+    --header-muted: #9198a1;
+    --header-border: #30363d;
+    --header-focus: #ffffff;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin: 0.5rem 0 0.25rem;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 1.5rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.35rem;
+}
+
+h4 {
+  font-size: 1rem;
+  margin: 1rem 0 0.35rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  width: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -10rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  background: var(--header-bg);
+  color: var(--header-text);
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Header and navigation: dark bar like GitHub's global header. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--header-bg);
+  color: var(--header-text);
+  border-bottom: 1px solid var(--header-border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.65rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--header-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--header-border);
+  border-radius: 6px;
+  color: var(--header-text);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.site-header a:focus-visible {
+  outline-color: var(--header-focus);
+}
+
+.nav-list,
+.footer-links,
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list {
+  font-size: 0.9rem;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  color: var(--header-muted);
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--header-text);
+  text-decoration: none;
+}
+
+/* Hero */
+.hero {
+  padding-block: clamp(3rem, 8vw, 6rem);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-inner {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.hero-content {
+  max-width: 44rem;
+}
+
+.hero-title {
+  color: var(--accent);
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 600;
+}
+
+.hero-summary {
+  max-width: 40rem;
+}
+
+.hero-location {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.portrait {
+  display: grid;
+  place-items: center;
+  width: min(11rem, 40vw);
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg);
+  justify-self: center;
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.portrait-initials {
+  color: var(--success);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.button-primary {
+  background: var(--success);
+  border-color: var(--success);
+  color: var(--button-text);
+}
+
+.button-primary:hover {
+  background: var(--success-hover);
+  border-color: var(--success-hover);
+  text-decoration: none;
+}
+
+.button-secondary {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.button-secondary:hover {
+  background: var(--surface);
+  border-color: var(--muted);
+  text-decoration: none;
+}
+
+/* Sections */
+.section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+  scroll-margin-top: 5rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-intro {
+  max-width: 44rem;
+  color: var(--muted);
+}
+
+.prose h3:first-child {
+  margin-top: 0;
+}
+
+.card-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.card {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.card ul,
+.entry ul {
+  margin: 0.35rem 0 0;
+}
+
+.entry-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.entry h3 {
+  margin-top: 0;
+}
+
+.entry h4 {
+  margin-top: 1rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.entry-meta {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.inline-links {
+  margin-top: 1rem;
+}
+
+/* Contact and footer */
+.contact-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.contact-list li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.75rem 1rem;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+}
+
+.contact-list li:last-child {
+  border-bottom: 0;
+}
+
+.contact-list span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.site-footer {
+  padding-block: 2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.footer-inner p {
+  max-width: 40rem;
+  margin: 0;
+}
+
+/* No decorative motion: this guard keeps future additions compliant. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

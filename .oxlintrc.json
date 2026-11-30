@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "react", "jsx-a11y", "nextjs", "oxc", "unicorn"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "warn",
+    "style": "off",
+    "pedantic": "off",
+    "restriction": "off",
+    "nursery": "off"
+  },
+  "rules": {
+    "eslint/no-unused-vars": "error",
+    "jsx-a11y/alt-text": "error",
+    "jsx-a11y/anchor-is-valid": "error",
+    "jsx-a11y/heading-has-content": "error",
+    "jsx-a11y/lang": "error",
+    "react/react-in-jsx-scope": "off",
+    // Sequential file I/O in the one-shot build script is intentional.
+    "eslint/no-await-in-loop": "off"
+  },
+  "ignorePatterns": ["out/**", ".next/**", "node_modules/**"]
+}
